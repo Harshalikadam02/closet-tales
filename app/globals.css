@@ -1,26 +1,218 @@
-@import "tailwindcss";
+/* Tailwind v3 directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Closet Tales Color Palette */
+    --background: 333 100% 97%; /* Light bubble pink #FFE9F6 */
+    --foreground: 0 0% 10%; /* Dark text #1A1A1A */
+
+    --card: 333 100% 97%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 333 100% 97%;
+    --popover-foreground: 0 0% 10%;
+
+    /* Main brand colors */
+    --primary: 320 43% 58%; /* Soft pink #FAD3E7 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 260 47% 82%; /* Lavender #C7B8EA */
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 333 100% 97%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 320 43% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 320 30% 90%;
+    --input: 320 30% 95%;
+    --ring: 320 43% 58%;
+
+    --radius: 1rem; /* More rounded for playful feel */
+    
+    /* Custom Closet Tales tokens */
+    --soft-pink: 320 43% 58%; /* #FAD3E7 */
+    --lavender: 260 47% 82%; /* #C7B8EA */
+    --bubble-pink: 333 100% 97%; /* #FFE9F6 */
+    --dark-text: 0 0% 10%; /* #1A1A1A */
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--soft-pink)), hsl(var(--lavender)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--bubble-pink)), hsl(var(--soft-pink) / 0.3));
+    
+    /* Shadows */
+    --shadow-soft: 0 10px 30px -10px hsl(var(--soft-pink) / 0.3);
+    --shadow-card: 0 8px 25px -8px hsl(var(--soft-pink) / 0.2);
+    
+    /* Typography */
+    --font-heading: 'Bubblegum Sans', cursive;
+    --font-body: 'Comfortaa', cursive;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
 }
+
+@layer components {
+  /* Floating sparkles animation */
+  .sparkles {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .sparkles::before,
+  .sparkles::after {
+    content: '✨';
+    position: absolute;
+    animation: float 6s ease-in-out infinite;
+    font-size: 1.5rem;
+    opacity: 0.6;
+  }
+  
+  .sparkles::before {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+  
+  .sparkles::after {
+    top: 60%;
+    right: 15%;
+    animation-delay: 3s;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+      opacity: 0.6;
+    }
+    25% {
+      transform: translateY(-10px) rotate(90deg);
+      opacity: 0.8;
+    }
+    50% {
+      transform: translateY(-20px) rotate(180deg);
+      opacity: 1;
+    }
+    75% {
+      transform: translateY(-10px) rotate(270deg);
+      opacity: 0.8;
+    }
+  }
+  
+  /* Hearts animation */
+  .hearts::before {
+    content: '💖';
+    position: absolute;
+    top: 30%;
+    right: 20%;
+    animation: float 8s ease-in-out infinite;
+    animation-delay: 2s;
+    font-size: 1.2rem;
+    opacity: 0.5;
+  }
+  
+  /* Button hover animations */
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary to-secondary text-primary-foreground font-semibold py-4 px-8 rounded-2xl shadow-soft transition-all duration-300 ease-out;
+  }
+  
+  .btn-primary:hover {
+    @apply scale-105 shadow-lg;
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .btn-secondary {
+    @apply bg-card border-2 border-primary text-primary font-semibold py-4 px-8 rounded-2xl shadow-card transition-all duration-300 ease-out;
+  }
+  
+  .btn-secondary:hover {
+    @apply scale-105 bg-primary text-primary-foreground;
+  }
+  
+  /* Card hover effects */
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+  
+  .card-hover:hover {
+    @apply scale-105 -translate-y-2;
+    box-shadow: var(--shadow-soft);
+  }
+}
+.bg-gradient-hero { background: var(--gradient-hero); }
+.bg-gradient-card { background: var(--gradient-card); }
+.text-dark-text   { color: hsl(var(--dark-text)); }
